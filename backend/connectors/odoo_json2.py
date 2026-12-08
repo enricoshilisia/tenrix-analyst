@@ -9,21 +9,24 @@ class OdooError(RuntimeError):
 
 
 class OdooJson2:
-    def __init__(self, url: str, api_key: str, timeout: int = 120):
+    def __init__(self, url: str, api_key: str, timeout: int = 120, db: str = None):
         self.url = url.rstrip("/")
         self.key = api_key
+        self.db = db or None  # needed when one Odoo server hosts several databases
         self.timeout = timeout
         self.calls = 0
 
     @classmethod
     def from_file(cls, path: str) -> "OdooJson2":
-        url, key = open(path).read().split()[:2]
-        return cls(url, key)
+        """File with one line: <url> <api key> [database]"""
+        parts = open(path).read().split()
+        return cls(parts[0], parts[1], db=parts[2] if len(parts) > 2 else None)
 
     def call(self, model: str, method: str, **body):
         req = urllib.request.Request(
             f"{self.url}/json/2/{model}/{method}", data=json.dumps(body).encode(),
-            headers={"Authorization": "bearer " + self.key, "Content-Type": "application/json"})
+            headers={"Authorization": "bearer " + self.key, "Content-Type": "application/json",
+                     **({"X-Odoo-Database": self.db} if self.db else {})})
         self.calls += 1
         try:
             return json.load(urllib.request.urlopen(req, timeout=self.timeout))

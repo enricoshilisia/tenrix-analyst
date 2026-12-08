@@ -260,6 +260,10 @@ class DiscussBridge:
             body = "".join(f"<li>{html.escape(n['text'])}</li>" for n in notes) or "<li>Nothing saved yet.</li>"
             self.post(ch, f"<p>What I remember for you:</p><ul>{body}</ul>")
             return conv
+        if self.org.get("status", "live") != "live":
+            self.post(ch, "<p>I am still being set up for your company. Tenrix will switch me on shortly and post a "
+                          "welcome message here.</p>")
+            return conv
         fb = Feedback(self, ch)
         try:
             rec = self.analyst.ask(text, user=uid, conv_id=conv, on_progress=lambda t, a: fb.step(self.progress_text(t, a)))

@@ -13,7 +13,9 @@ from backend.tools.registry import ToolBox
 
 
 def load_org(org_id):
-    org = json.load(open(f"orgs/{org_id}.json"))
+    from backend import platform
+    path = f"orgs/{org_id}.json" if os.path.exists(f"orgs/{org_id}.json") else platform.org_path(org_id)
+    org = json.load(open(path))
     odoo = OdooJson2.from_file(os.path.expanduser(org["odoo_credentials_file"]))
     box = ToolBox(Atlas.load(org["atlas_file"]), odoo, org.get("deny_fields", []))
     return org, box
