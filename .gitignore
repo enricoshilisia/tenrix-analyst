@@ -1,0 +1,9 @@
+.venv/
+atlas_out/
+audit/
+__pycache__/
+*.pyc
+data/
+*.db
+*.jsonl
+.env

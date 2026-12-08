@@ -1,0 +1,12 @@
+{
+  "id": "tamfeeds",
+  "company": "Tamfeeds Ltd",
+  "currency": "KES",
+  "fiscal_year": "1 October to 30 September",
+  "odoo_credentials_file": "~/.tamfeeds_odoo_api",
+  "atlas_file": "atlas_out/atlas_stock_stock_account_stock_landed_costs_purchase_stock_mrp.json",
+  "deny_fields": [],
+  "extra": "- Tamfeeds is a Kenyan animal feed and premix manufacturer. Raw materials are consumed by manufacturing orders (stock moves into a location of usage 'production').\n- Landed costs from imports are spread per kg on top of the purchase price; product cost uses FIFO for raw materials.",
+  "odoo_bot_partner_id": 878,
+  "odoo_chat_ui_action_id": 1718
+}
